@@ -3,38 +3,38 @@
 import { useState, type FormEvent, type InputHTMLAttributes } from 'react'
 
 import { contactEmail } from '@/data/site'
-import { HONEYPOT_FIELD, buildMailtoHref, type Enquiry } from '@/lib/enquiry'
+import { HONEYPOT_FIELD, buildMailtoHref, parseEnquiry, sendEnquiry } from '@/lib/enquiry'
 
-type Status = 'idle' | 'sending' | 'sent' | 'failed'
+type Status = 'idle' | 'sending' | 'sent' | 'invalid' | 'failed'
 
 const directNotes: Record<Status, string> = {
   idle: '',
   sending: '',
   sent: 'Thank you — your enquiry has been sent. We will be in touch soon.',
+  invalid: 'Please check your name, phone number and email, then try again.',
   failed: `Something went wrong. Please email us at ${contactEmail}.`,
 }
 
-export function EnquiryForm({ directDelivery }: { directDelivery: boolean }) {
+export function EnquiryForm({ accessKey }: { accessKey?: string }) {
   const [status, setStatus] = useState<Status>('idle')
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
-    const data = Object.fromEntries(new FormData(form)) as Enquiry
+    const { enquiry, valid, isSpam } = parseEnquiry(Object.fromEntries(new FormData(form)))
 
-    if (!directDelivery) {
-      window.location.href = buildMailtoHref(data, contactEmail)
+    if (!accessKey) {
+      window.location.href = buildMailtoHref(enquiry, contactEmail)
+      return
+    }
+    if (!valid) {
+      setStatus('invalid')
       return
     }
 
     setStatus('sending')
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-      if (!response.ok) throw new Error(`Status ${response.status}`)
+      if (!isSpam) await sendEnquiry(enquiry, accessKey)
       form.reset()
       setStatus('sent')
     } catch {
@@ -47,7 +47,7 @@ export function EnquiryForm({ directDelivery }: { directDelivery: boolean }) {
       <Field label="Name" name="name" autoComplete="name" placeholder="Your name" />
       <Field label="Phone number" name="phone" type="tel" autoComplete="tel" placeholder="+92 300 0000000" />
       <Field label="Email" name="email" type="email" autoComplete="email" placeholder="you@company.com" />
-      {directDelivery ? (
+      {accessKey ? (
         <input className="absolute -left-[10000px]" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" aria-hidden="true" />
       ) : null}
 
@@ -62,7 +62,7 @@ export function EnquiryForm({ directDelivery }: { directDelivery: boolean }) {
         </span>
       </button>
       <p className="mt-4 text-[.75rem] leading-[1.5] text-ink/80" aria-live="polite">
-        {directDelivery ? directNotes[status] : 'Submitting opens your email app with the details ready to send.'}
+        {accessKey ? directNotes[status] : 'Submitting opens your email app with the details ready to send.'}
       </p>
     </form>
   )

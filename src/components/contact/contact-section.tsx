@@ -16,8 +16,8 @@ export function ContactSection() {
         </h2>
         <p className="mt-[1.8rem] max-w-[36ch] text-[.95rem] leading-[1.65]">{contact.body}</p>
       </div>
-      {/* Read at build time: until a webhook is set, the form opens a prefilled email. */}
-      <EnquiryForm directDelivery={Boolean(process.env.CONTACT_WEBHOOK_URL)} />
+      {/* Read at build time: until a Web3Forms key is set, the form opens a prefilled email. */}
+      <EnquiryForm accessKey={process.env.NEXT_PUBLIC_WEB3FORMS_KEY} />
     </section>
   )
 }

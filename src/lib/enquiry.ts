@@ -4,6 +4,8 @@ export type Enquiry = {
   email: string
 }
 
+const ENQUIRY_SUBJECT = 'Parklane Media website enquiry'
+
 // Bots fill in every field; people never see this one.
 export const HONEYPOT_FIELD = 'website'
 
@@ -25,8 +27,21 @@ export function parseEnquiry(input: unknown) {
   return { enquiry, valid, isSpam: text(HONEYPOT_FIELD) !== '' }
 }
 
+// Sent from the browser: Web3Forms blocks server-side calls on its free plan.
+// The access key is public by design; it can only email the inbox it was created for.
+export async function sendEnquiry(enquiry: Enquiry, accessKey: string) {
+  const response = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ access_key: accessKey, subject: ENQUIRY_SUBJECT, ...enquiry }),
+    signal: AbortSignal.timeout(15000),
+  })
+  const result = await response.json().catch(() => null)
+  if (!response.ok || !result?.success) throw new Error(`Web3Forms responded ${response.status}`)
+}
+
 export function buildMailtoHref({ name, phone, email }: Enquiry, to: string) {
-  const subject = encodeURIComponent('Parklane Media website enquiry')
+  const subject = encodeURIComponent(ENQUIRY_SUBJECT)
   const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email}`)
   return `mailto:${to}?subject=${subject}&body=${body}`
 }

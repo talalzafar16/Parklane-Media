@@ -23,7 +23,7 @@ export function PartnerProof() {
       >
         <div className="border-b border-line pb-4">
           <p className="mb-3 text-center font-mono text-[.6rem] uppercase leading-[normal] tracking-[.13em] text-muted">
-            Partner showcase · proposed references for client approval
+            Our partners
           </p>
           {/* One equal-width row for however many partners there are; four per row on mobile. */}
           <ul className="grid auto-cols-[minmax(0,1fr)] grid-flow-col gap-4 mobile:grid-flow-row mobile:grid-cols-4 mobile:gap-x-2 mobile:gap-y-4">

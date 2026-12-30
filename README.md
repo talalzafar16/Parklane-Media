@@ -15,7 +15,7 @@ npm run dev          # http://localhost:3000
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Production build. The page is static; only `/api/contact` runs on demand. |
+| `npm run build` | Production build. The site is fully static. |
 | `npm run start` | Serve the production build. |
 | `npm run lint` | ESLint (`next/core-web-vitals`). |
 | `npm run typecheck` | `tsc --noEmit`. |
@@ -25,7 +25,7 @@ Copy `.env.example` to `.env.local`:
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for metadata, `sitemap.xml` and `robots.txt`. |
-| `CONTACT_WEBHOOK_URL` | Where enquiries are sent as JSON. Unset, the form opens a prefilled email (as in the demo). Read at build time, so redeploy after changing it. |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Web3Forms access key; enquiries are emailed to its inbox. Unset, the form opens a prefilled email. Read at build time, so redeploy after changing it. |
 
 ## Editing content
 
@@ -47,7 +47,7 @@ Search for `TODO: CLIENT` for content still awaiting approval (enquiry inbox).
 
 ```
 src/
-├── app/            layout, page, 404, api/contact, sitemap, robots, manifest, icons
+├── app/            layout, page, 404, sitemap, robots, manifest, icons
 ├── components/
 │   ├── layout/     header (+ mobile menu), footer, logo
 │   ├── hero/       scroll film, hero copy, about, partner proof, testimonial carousel
@@ -55,7 +55,7 @@ src/
 │   └── contact/    contact section, enquiry form
 ├── data/           all content
 ├── hooks/          media query, reduced motion, blob video, video scrub
-└── lib/            enquiry parsing, small utils
+└── lib/            enquiry parsing and sending, small utils
 ```
 
 Styling is Tailwind. `tailwind.config.ts` holds the design tokens (colours, fonts, gutter), the named
