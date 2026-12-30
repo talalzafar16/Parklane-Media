@@ -41,7 +41,7 @@ All copy lives in `src/data/`:
 Images are imported from `src/assets/` so Next.js knows their dimensions. The hero videos and their
 first-frame posters live in `public/media/hero/`.
 
-Search for `TODO: CLIENT` for content still awaiting approval (enquiry inbox, figures).
+Search for `TODO: CLIENT` for content still awaiting approval (enquiry inbox).
 
 ## Structure
 
