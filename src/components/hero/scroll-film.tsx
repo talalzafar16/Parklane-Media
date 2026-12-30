@@ -56,19 +56,13 @@ export function ScrollFilm({ film, children }: { film: HeroFilm; children: React
 function Poster({ film, hidden }: { film: HeroFilm; hidden: boolean }) {
   const common = { alt: '', sizes: '100vw', priority: true }
   const compact = getImageProps({ ...common, src: film.mobile.poster, width: film.mobile.width, height: film.mobile.height })
-  const { srcSet, ...wide } = getImageProps({
-    ...common,
-    src: film.desktop.poster,
-    width: film.desktop.width,
-    height: film.desktop.height,
-  }).props
+  const wide = getImageProps({ ...common, src: film.desktop.poster, width: film.desktop.width, height: film.desktop.height })
 
   return (
     <picture>
-      <source media={COMPACT_MEDIA} srcSet={compact.props.srcSet} sizes="100vw" />
-      <source srcSet={srcSet} sizes="100vw" />
+      <source media={COMPACT_MEDIA} srcSet={compact.props.src} />
       {/* eslint-disable-next-line @next/next/no-img-element -- art direction via getImageProps */}
-      <img {...wide} alt="" className={hidden ? `${mediaClasses} invisible` : mediaClasses} />
+      <img {...wide.props} alt="" className={hidden ? `${mediaClasses} invisible` : mediaClasses} />
     </picture>
   )
 }

@@ -1,0 +1,44 @@
+# Copied to out/ by `next build` and read by Apache/LiteSpeed on the host.
+# HTTPS itself is forced from cPanel (Domains > Force HTTPS Redirect).
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One address: www.
+  RewriteCond %{HTTP_HOST} ^parklanemediagroup\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^(.*)$ https://www.parklanemediagroup.com/$1 [R=301,L]
+
+  # The site is a single page now; old page URLs land on their section.
+  RewriteRule ^about(/.*)?$ /#about [R=301,NE,L]
+  RewriteRule ^contact(/.*)?$ /#contact [R=301,NE,L]
+  RewriteRule ^(services|capabilities)(/.*)?$ /#services [R=301,NE,L]
+  RewriteRule ^work(/.*)?$ /#work [R=301,NE,L]
+  RewriteRule ^insights(/.*)?$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Pages are always rechecked; media is kept for a week.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|woff2|png|jpg|webp|mp4|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>

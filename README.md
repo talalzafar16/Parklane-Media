@@ -4,7 +4,8 @@ Single-page site for Parklane Media, built to match the approved design at
 https://parklane-media.higgsfield.app (designer handover, 21 Sep 2026).
 
 **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS · Framer Motion (scroll tracking) · lucide-react.
-Deploy target is Vercel.
+Exported as static files for shared hosting (Namecheap cPanel). Run `npm run build`, then upload the
+contents of `out/`, including the hidden `.htaccess`, to `public_html`.
 
 ## Getting started
 
@@ -15,8 +16,8 @@ npm run dev          # http://localhost:3000
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Production build. The site is fully static. |
-| `npm run start` | Serve the production build. |
+| `npm run build` | Static export to `out/`. Redirects and headers live in `public/.htaccess`. |
+| `npm run start` | Preview `out/` locally (without the `.htaccess` rules). |
 | `npm run lint` | ESLint (`next/core-web-vitals`). |
 | `npm run typecheck` | `tsc --noEmit`. |
 
