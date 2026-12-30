@@ -7,7 +7,7 @@ import type { MotionValue } from 'framer-motion'
 // only the latest target is kept, so fast scrolling never queues up seeks.
 // Returns true once a frame has painted (the cue to hide the poster).
 export function useVideoScrub(
-  videoRef: RefObject<HTMLVideoElement>,
+  videoRef: RefObject<HTMLVideoElement | null>,
   progress: MotionValue<number>,
   { enabled, primeOnTouch }: { enabled: boolean; primeOnTouch: boolean },
 ) {

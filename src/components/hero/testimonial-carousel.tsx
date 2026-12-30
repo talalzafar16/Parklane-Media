@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play, Quote, Star } from 'lucide-react'
 
+import type { Testimonial } from '@/data/proof'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { padIndex } from '@/lib/utils'
 
@@ -11,35 +12,34 @@ const INTERVAL_MS = 7000
 const arrowClasses = 'grid h-11 w-7 place-items-center rounded-[20px] hover:bg-navy/[.08] focus-visible:outline-offset-2'
 
 type TestimonialCarouselProps = {
-  quotes: string[]
-  attribution: string
-  status: string
+  testimonials: Testimonial[]
 }
 
 // Rotates every 7s. Hover or keyboard focus holds it, Pause stops it, and
 // reduced motion turns autoplay off. Changes are announced only when paused.
-export function TestimonialCarousel({ quotes, attribution, status }: TestimonialCarouselProps) {
+export function TestimonialCarousel({ testimonials }: TestimonialCarouselProps) {
   const reduced = useReducedMotion()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [held, setHeld] = useState(false)
 
+  const { quote, client } = testimonials[index]
   const rotating = !paused && !held && !reduced
 
   useEffect(() => {
     if (!rotating) return
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % quotes.length), INTERVAL_MS)
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % testimonials.length), INTERVAL_MS)
     return () => window.clearInterval(timer)
-  }, [rotating, index, quotes.length])
+  }, [rotating, index, testimonials.length])
 
-  const move = (step: number) => setIndex((current) => (current + step + quotes.length) % quotes.length)
+  const move = (step: number) => setIndex((current) => (current + step + testimonials.length) % testimonials.length)
 
   return (
     <div
       className="relative mt-auto pt-6"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Draft client testimonials"
+      aria-label="Client testimonials"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocusCapture={() => setHeld(true)}
@@ -47,7 +47,7 @@ export function TestimonialCarousel({ quotes, attribution, status }: Testimonial
         if (!event.currentTarget.contains(event.relatedTarget)) setHeld(false)
       }}
     >
-      <span className="flex gap-[3px] text-accent" aria-label="Template rating: 5 out of 5">
+      <span className="flex gap-[3px] text-accent" aria-label="Rating: 5 out of 5">
         {Array.from({ length: 5 }, (_, star) => (
           <Star key={star} size={15} fill="currentColor" aria-hidden="true" />
         ))}
@@ -60,10 +60,9 @@ export function TestimonialCarousel({ quotes, attribution, status }: Testimonial
         </button>
         <div aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
           <blockquote className="my-[.7rem] text-[1.05rem] leading-[1.4] tracking-[-.02em] short:text-[.95rem]">
-            “{quotes[index]}”
+            “{quote}”
           </blockquote>
-          <p className="text-[.65rem] leading-[1.5]">{attribution}</p>
-          <p className="mt-[.2rem] text-[.6rem] leading-[1.5] opacity-70">{status}</p>
+          <p className="text-[.65rem] leading-[1.5]">{client.name} · {client.company}</p>
         </div>
         <button type="button" className={arrowClasses} onClick={() => move(1)} aria-label="Next testimonial">
           <ChevronRight size={18} />
@@ -72,7 +71,7 @@ export function TestimonialCarousel({ quotes, attribution, status }: Testimonial
 
       <div className="flex items-center justify-between font-mono text-[.6rem] leading-[normal]">
         <span>
-          {padIndex(index + 1)} / {padIndex(quotes.length)}
+          {padIndex(index + 1)} / {padIndex(testimonials.length)}
         </span>
         {reduced ? null : (
           <button

@@ -3,7 +3,7 @@
 Single-page site for Parklane Media, built to match the approved design at
 https://parklane-media.higgsfield.app (designer handover, 21 Sep 2026).
 
-**Stack:** Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion (scroll tracking) · lucide-react.
+**Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS · Framer Motion (scroll tracking) · lucide-react.
 Deploy target is Vercel.
 
 ## Getting started
@@ -41,7 +41,7 @@ All copy lives in `src/data/`:
 Images are imported from `src/assets/` so Next.js knows their dimensions. The hero videos and their
 first-frame posters live in `public/media/hero/`.
 
-Search for `TODO: CLIENT` for content still awaiting approval (enquiry inbox, testimonials, figures).
+Search for `TODO: CLIENT` for content still awaiting approval (enquiry inbox, figures).
 
 ## Structure
 

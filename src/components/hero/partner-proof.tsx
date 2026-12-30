@@ -13,6 +13,7 @@ const card =
 const cardText = 'text-[.83rem] leading-[1.5]'
 const cardLabel = cn(cardText, 'mb-[1.3rem] short:mb-[.7rem]')
 
+// TODO: CLIENT — 120+, 100% and 20+ are illustrative. Only 100M+ was supplied by the client.
 // Pinned for one viewport while the last third of the hero film plays behind it.
 export function PartnerProof() {
   return (
@@ -88,7 +89,7 @@ export function PartnerProof() {
           <article className={cn(card, 'flex flex-col bg-[rgb(233_237_239/.84)] p-[1.8rem] text-navy mobile:min-h-[21rem]')}>
             <p className={cardLabel}>Commitment to measurable impact</p>
             <Figure value="100" suffix="%" />
-            <TestimonialCarousel {...testimonials} />
+            <TestimonialCarousel testimonials={testimonials} />
           </article>
 
           <div className="grid grid-rows-[1fr_auto] gap-5 mobile:gap-4">
@@ -109,7 +110,7 @@ export function PartnerProof() {
         </div>
 
         <p className="mt-[1.2rem] text-center text-[.65rem] leading-[1.5] text-[#bfccd4] short:mt-[.7rem]">
-          Testimonials are draft templates awaiting client approval. Campaign and market figures remain illustrative.
+          Campaign and market figures remain illustrative.
         </p>
       </section>
     </div>

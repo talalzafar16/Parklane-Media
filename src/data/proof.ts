@@ -37,19 +37,30 @@ export const partners: Partner[] = [
   { name: 'APEX', logo: apex, dark: true },
 ]
 
-// TODO: CLIENT — the quotes and the shared attribution are drafts awaiting approval;
-// 120+, 100% and 20+ are illustrative. Only 100M+ was supplied by the client.
-export const testimonials = {
-  attribution: 'Client name · Company',
-  status: 'Draft template · Awaiting approval',
-  quotes: [
-    'Parklane turned our brief into a clear campaign idea, then brought it to life with care and creativity.',
-    'Their understanding of sport helped us connect our brand with fans in a way that felt natural and relevant.',
-    'From the first production meeting to the final delivery, the team kept every detail moving in the right direction.',
-    'They helped us see the commercial potential in our property and shape a stronger proposition for partners.',
-    'Our event needed a consistent brand presence. Parklane brought the spaces, sponsorships and content together.',
-    'The content felt true to our brand and right for each platform, giving us a story we could build on.',
-    'They understood the demands of live broadcasting and approached each stage with preparation and composure.',
-    'Parklane worked as an extension of our team, balancing ambitious ideas with practical, dependable execution.',
-  ],
+export type Testimonial = {
+  quote: string
+  client: { name: string; company: string }
 }
+
+export const testimonials: Testimonial[] = [
+  {
+    quote: 'Parklane worked as an extension of our team, balancing ambitious ideas with practical, dependable execution.',
+    client: { name: 'Aly Rana', company: 'Tapmad' },
+  },
+  {
+    quote: 'Their understanding of sport helped us connect our brand with fans in a way that felt natural and relevant.',
+    client: { name: 'Umair Masoom', company: 'MyCo' },
+  },
+  {
+    quote: 'They understood the demands of live broadcasting and approached each stage with preparation and composure.',
+    client: { name: 'Zohaib Hussain', company: 'ILT20' },
+  },
+  {
+    quote: 'Our event needed a consistent brand presence. Parklane brought the spaces, sponsorships and content together.',
+    client: { name: 'Imran Ahmed Khan', company: 'Apex' },
+  },
+  {
+    quote: 'They helped us see the commercial potential in our property and shape a stronger proposition for partners.',
+    client: { name: 'Aaliya Rasheed', company: 'PTV Sports' },
+  },
+]
